@@ -3,15 +3,15 @@ use crate::{exit, read_noise};
 use super::Op;
 
 #[derive(Debug)]
-pub struct Add {
+pub struct AddR {
     mask: u64,
     b: u64,
     r: u8,
 }
 
-impl Default for Add {
-    fn default() -> Add {
-        Add {
+impl Default for AddR {
+    fn default() -> AddR {
+        AddR {
             mask: 0b_10101010_10101010_10101010_10101010_10101010_10101010_10101010_10101010,
             b: u64::from_le_bytes(core::array::from_fn(|i| b"ore"[i % 3])),
             r: 0b_01010101,
@@ -19,13 +19,13 @@ impl Default for Add {
     }
 }
 
-impl Op for Add {
+impl Op for AddR {
     fn op(&mut self, addr: &mut u64, challenge: [u8; 32], nonce: [u8; 8], noise: &[u8]) -> bool {
         // Pre-arithmetic
         self.update_state(addr, challenge, nonce, noise);
 
         // Add
-        *addr = (addr.rotate_right(self.r.into()) ^ self.mask).wrapping_add(self.b);
+        *addr = addr.wrapping_add(self.b).rotate_right(self.r.into()) ^ self.mask;
 
         // Post-arithmetic
         self.update_state(addr, challenge, nonce, noise);
