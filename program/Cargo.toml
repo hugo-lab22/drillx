@@ -1,5 +1,5 @@
 [package]
-name = "drillx-program"
+name = "program"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -14,15 +14,15 @@ crate-type = ["cdylib", "lib"]
 name = "program"
 
 [features]
-no-entrypoint = []
 default = []
 
 [dependencies]
 bytemuck = { workspace = true }
-drillx = { path = "../drillx", features = ["solana"] }
+drillx = { path = "../drillx", default-features = false, features = ["solana"] }
 solana-program = { workspace = true }
 
 [dev-dependencies]
+drillx = { path = "../drillx" }
 solana-program-test = { workspace = true }
 solana-sdk = { workspace = true }
 tokio = { workspace = true }
